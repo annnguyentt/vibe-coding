@@ -1,0 +1,227 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+  color-scheme: light;
+  background: #fff;
+  color: #293a31;
+  --surface: #fff;
+  --field: #fff;
+  --line: #293a311f;
+  --error: #b5222e;
+  --stage-top: 4dvh;
+  --badge-clearance: 104px;
+  --offset: clamp(0px, 100dvh + 750px - 100vw, 400px);
+}
+.page[data-mode=dark] {
+  color-scheme: dark;
+  color: #eef5ff;
+  --surface: #14243a;
+  --field: #0d192c;
+  --line: #c1daff30;
+  --error: #ff9aa5;
+  background: radial-gradient(ellipse 58% 75% at calc((100% - var(--offset)) / 2) 58%,
+    #214461, #102440 53%, #070f20 100%);
+}
+.brand { color: #0d1526; }
+.brand span { color: #3b82f6; }
+.page[data-mode=dark] .brand { color: #fff; }
+.page[data-mode=dark] .brand span { color: #73adff; }
+.page button, .page a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.page button:disabled { opacity: 0.45; cursor: default; }
+.page button:focus-visible, .page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: var(--stage-top) var(--offset) 0 0;
+  width: calc(100% - var(--offset));
+  container-type: size;
+}
+.scene {
+  position: relative;
+  display: block;
+  width: min(100%, 110cqh);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  touch-action: manipulation;
+  user-select: none;
+}
+/* Extend the snow base's white margin to cover the full QR quiet zone. */
+.backing {
+  --inset: max(0px, var(--badge-clearance) - var(--stage-top));
+  position: absolute;
+  z-index: -1;
+  inset: var(--inset) 0 0;
+  margin: auto;
+  width: min(100cqw - 24px, 100cqh - var(--inset));
+  aspect-ratio: 1;
+  border-radius: 4%;
+  background: white;
+  opacity: 0;
+}
+.page .scene:focus-visible { outline: none; }
+.stage:has(.scene:focus-visible) + .hint { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page .scene[data-orbit=true] { cursor: grab; touch-action: none; }
+.page .scene[data-orbit=true]:active { cursor: grabbing; }
+.stage p { position: absolute; pointer-events: none; font-size: 22px; color: var(--accent); }
+.hint {
+  margin: 10px var(--offset) 24px 0;
+  padding: 6px 16px;
+  font-size: 18px;
+  line-height: 28px;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px #232b271a;
+}
+.page[data-mode=dark] .hint { box-shadow: inset 0 0 0 1px var(--line), 0 2px 6px #03091c44; }
+.menu {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 376px;
+  pointer-events: none;
+}
+.bar { position: fixed; bottom: 20px; left: 24px; }
+.credit { pointer-events: auto; font-size: 14px; color: color-mix(in srgb, currentColor 65%, transparent); }
+.credit:hover { opacity: 0.7; }
+.bar button, .mode {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: 0 1px 3px #17232615;
+  pointer-events: auto;
+}
+.bar button { display: none; width: 44px; height: 44px; }
+.mode {
+  display: grid;
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 38px;
+  height: 38px;
+}
+.mode svg { width: 19px; height: 19px; }
+.page[data-mode=dark] .mode { color: #ffda84; }
+.mode:hover { border-color: currentColor; }
+.panel {
+  pointer-events: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px #00000014, 0 2px 4px -2px #0000001a;
+  font-size: 14px;
+}
+.panel input {
+  display: block;
+  width: calc(100% - 46px);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 14px;
+  line-height: 20px;
+}
+.panel input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.error { color: var(--error); padding: 6px 10px 0; }
+.row, .socials { display: flex; gap: 6px; }
+.row { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.panel button, .socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: opacity 160ms ease, background-color 160ms ease;
+}
+.panel button[aria-pressed] {
+  flex: 1;
+  padding: 6px 0;
+  line-height: 20px;
+  border-radius: 99px;
+}
+.panel button[aria-pressed=false] { opacity: 0.62; }
+.panel button[aria-pressed=false]:hover { opacity: 1; }
+.panel button[aria-pressed=true] {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.ornaments button[aria-pressed=true] { color: var(--accent); }
+@media (max-width: 380px) {
+  .ornaments, .ornaments button[aria-pressed] { gap: 3px; }
+}
+.panel i { width: 10px; height: 10px; border-radius: 50%; }
+.actions, .socials { gap: 8px; }
+.actions button, .socials a {
+  flex: 1;
+  line-height: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-weight: 500;
+  padding: 10px 0;
+}
+.socials { margin-top: 8px; }
+.socials a { padding: 8px 0; }
+.actions button:hover, .socials a:hover { opacity: 0.65; }
+.socials a[aria-disabled=true] { pointer-events: none; opacity: 0.4; }
+
+/* The flakes live behind the canvas. The snow-covered base itself is opaque. */
+.snow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.snow i {
+  position: absolute;
+  left: var(--left);
+  top: -26px;
+  display: block;
+  color: #a6c9df;
+  animation: fall var(--time) linear var(--delay) infinite;
+}
+.snow i:empty {
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 45%, #e8f5fd 5%, #accde3 64%, #e5f6ff);
+  box-shadow: 0 0 3px #d2e8f2;
+}
+.page[data-mode=dark] .snow i { color: #d0ebff; }
+.page[data-mode=dark] .snow i:empty {
+  background: radial-gradient(circle, #fff, #d3eaff99 50%, transparent 75%);
+  box-shadow: 0 0 6px #9fceff66;
+}
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0); }
+  32% { transform: translate3d(var(--sway), 33dvh, 0) rotate(48deg); }
+  68% { transform: translate3d(0, 71dvh, 0) rotate(102deg); }
+  100% { transform: translate3d(var(--sway), calc(100dvh + 56px), 0) rotate(150deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow i { animation-play-state: paused; }
+}
+@media (max-width: 940px) {
+  .page { --offset: 0px; --stage-top: 78px; min-height: 540px; }
+  .menu { position: relative; inset: auto; width: min(100% - 24px, 440px); margin: 0 0 max(12px, env(safe-area-inset-bottom)); }
+  .bar { display: flex; position: static; align-items: center; justify-content: space-between; }
+  .bar button { display: grid; }
+  .mode { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; }
+  .panel { margin-top: 8px; }
+  .collapsed { display: none; }
+  .panel input { width: 100%; font-size: 16px; }
+  .hint { margin: 4px 0 -2px; }
+  .snow i:nth-child(2n) { display: none; }
+}
+@media (max-width: 639px) {
+  .page { --badge-clearance: 76px; }
+}
+@media (max-width: 940px) and (max-height: 750px) {
+  .hint { margin: 0 0 -14px; font-size: 17px; }
+  .page { --stage-top: 66px; }
+  .panel { margin-top: 4px; }
+  .row { margin-top: 6px; padding-top: 6px; }
+}
